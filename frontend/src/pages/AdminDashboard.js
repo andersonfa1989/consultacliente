@@ -193,6 +193,15 @@ const AdminDashboard = () => {
                         <div className="flex items-center gap-4">
                             <Button
                                 variant="ghost"
+                                onClick={() => navigate('/dashboard')}
+                                className="text-blue-400 hover:text-blue-300 hover:bg-blue-500/10"
+                                data-testid="back-dashboard-btn"
+                            >
+                                <Home className="w-4 h-4 mr-2" />
+                                Consultas
+                            </Button>
+                            <Button
+                                variant="ghost"
                                 onClick={fetchData}
                                 className="text-slate-400 hover:text-white"
                                 data-testid="refresh-btn"
