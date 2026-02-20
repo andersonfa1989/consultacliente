@@ -1,34 +1,49 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
-}
+/* App.css - Minimal custom styles, most handled by Tailwind */
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
-}
-
-.App-header {
-    background-color: #0f0f10;
+/* Ensure full height */
+html, body, #root {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
+}
+
+/* Custom selection color */
+::selection {
+    background-color: hsl(217, 91%, 60%);
     color: white;
 }
 
-.App-link {
-    color: #61dafb;
+/* Input autofill styles for dark theme */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px hsl(222, 47%, 7%) inset !important;
+    -webkit-text-fill-color: hsl(210, 40%, 98%) !important;
+    border-color: hsl(217, 33%, 25%) !important;
+    transition: background-color 5000s ease-in-out 0s;
 }
 
-@keyframes App-logo-spin {
+/* Smooth page transitions */
+.page-transition {
+    animation: pageIn 0.3s ease-out;
+}
+
+@keyframes pageIn {
     from {
-        transform: rotate(0deg);
+        opacity: 0;
+        transform: translateY(8px);
     }
     to {
-        transform: rotate(360deg);
+        opacity: 1;
+        transform: translateY(0);
     }
+}
+
+/* Number input - hide spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
 }
