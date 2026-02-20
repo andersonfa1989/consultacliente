@@ -121,6 +121,10 @@ const Dashboard = () => {
         toast.success('Logout realizado com sucesso');
     };
 
+    // Check if user has low credits
+    const isLowCredits = stats?.credits !== undefined && stats?.credits < 10 && user?.role !== 'admin';
+    const hasNoCredits = stats?.credits !== undefined && stats?.credits <= 0 && user?.role !== 'admin';
+
     return (
         <div className="min-h-screen bg-[hsl(222,47%,11%)]">
             {/* Header */}
@@ -132,9 +136,23 @@ const Dashboard = () => {
                                 <Search className="w-5 h-5 text-white" />
                             </div>
                             <span className="text-xl font-bold text-white tracking-tight">LOCALIZE</span>
+                            {user?.role === 'admin' && (
+                                <Badge className="bg-amber-500/20 text-amber-400 border-0">ADMIN</Badge>
+                            )}
                         </div>
 
                         <div className="flex items-center gap-4">
+                            {user?.role === 'admin' && (
+                                <Button
+                                    variant="ghost"
+                                    onClick={() => navigate('/admin')}
+                                    className="text-amber-400 hover:text-amber-300 hover:bg-amber-500/10"
+                                    data-testid="admin-nav-btn"
+                                >
+                                    <Settings className="w-4 h-4 mr-2" />
+                                    Admin
+                                </Button>
+                            )}
                             <Button
                                 variant="ghost"
                                 onClick={() => navigate('/history')}
@@ -146,6 +164,16 @@ const Dashboard = () => {
                             </Button>
                             
                             <div className="flex items-center gap-3 pl-4 border-l border-slate-800">
+                                {user?.role !== 'admin' && (
+                                    <div className={`px-3 py-1 rounded-full text-sm font-mono font-bold ${
+                                        hasNoCredits ? 'bg-red-500/20 text-red-400' :
+                                        isLowCredits ? 'bg-amber-500/20 text-amber-400' :
+                                        'bg-emerald-500/20 text-emerald-400'
+                                    }`}>
+                                        <Coins className="w-3 h-3 inline mr-1" />
+                                        {stats?.credits ?? 0}
+                                    </div>
+                                )}
                                 <div className="text-right hidden sm:block">
                                     <p className="text-sm font-medium text-white">{user?.name}</p>
                                     <p className="text-xs text-slate-500">{user?.email}</p>
