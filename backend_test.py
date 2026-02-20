@@ -318,6 +318,285 @@ class LocalizeAPITester:
             }
         )
 
+    def test_admin_login(self):
+        """Test admin login"""
+        print("\n🔍 Testing Admin Login...")
+        
+        success, response = self.run_test(
+            "Admin login",
+            "POST",
+            "auth/login",
+            200,
+            data={
+                "email": "admin@localize.com",
+                "password": "admin123"
+            },
+            auth=False
+        )
+
+        if success and 'access_token' in response:
+            self.admin_token = response['access_token']
+            user_info = response.get('user', {})
+            if user_info.get('role') == 'admin':
+                self.log_test("Admin role verification", True)
+                return True
+            else:
+                self.log_test("Admin role verification", False, f"Expected admin role, got {user_info.get('role')}")
+        
+        return False
+
+    def test_admin_dashboard(self):
+        """Test admin dashboard statistics"""
+        print("\n🔍 Testing Admin Dashboard...")
+        
+        if not self.admin_token:
+            self.log_test("Admin dashboard", False, "No admin token")
+            return False
+
+        # Temporarily use admin token
+        old_token = self.token
+        self.token = self.admin_token
+        
+        success, response = self.run_test("Get admin dashboard", "GET", "admin/dashboard", 200)
+        
+        if success:
+            required_fields = ['clients', 'searches', 'credits', 'alerts', 'recent_activity']
+            for field in required_fields:
+                if field in response:
+                    self.log_test(f"Dashboard - {field} section", True)
+                else:
+                    self.log_test(f"Dashboard - {field} section", False, f"Missing {field}")
+            
+            # Check clients structure
+            if 'clients' in response:
+                clients_data = response['clients']
+                client_fields = ['total', 'active', 'inactive', 'low_credits', 'zero_credits']
+                for field in client_fields:
+                    if field in clients_data:
+                        self.log_test(f"Dashboard clients - {field}", True)
+                    else:
+                        self.log_test(f"Dashboard clients - {field}", False, f"Missing {field}")
+        
+        self.token = old_token
+        return success
+
+    def test_admin_create_client(self):
+        """Test admin creating new client"""
+        print("\n🔍 Testing Admin Create Client...")
+        
+        if not self.admin_token:
+            self.log_test("Create client", False, "No admin token")
+            return False
+
+        # Temporarily use admin token
+        old_token = self.token
+        self.token = self.admin_token
+        
+        # Generate unique client data
+        timestamp = datetime.now().strftime('%H%M%S%f')
+        client_data = {
+            "name": f"Cliente Teste {timestamp}",
+            "email": f"cliente{timestamp}@teste.com",
+            "password": "cliente123",
+            "credits": 20
+        }
+        
+        success, response = self.run_test(
+            "Create new client",
+            "POST",
+            "admin/clients",
+            200,
+            data=client_data
+        )
+        
+        if success and 'id' in response:
+            self.test_client_id = response['id']
+            # Verify client data
+            required_fields = ['id', 'name', 'email', 'credits', 'is_active']
+            for field in required_fields:
+                if field in response:
+                    self.log_test(f"Created client - {field} field", True)
+                else:
+                    self.log_test(f"Created client - {field} field", False, f"Missing {field}")
+            
+            # Verify initial credits
+            if response.get('credits') == 20:
+                self.log_test("Client initial credits", True)
+            else:
+                self.log_test("Client initial credits", False, f"Expected 20, got {response.get('credits')}")
+        
+        self.token = old_token
+        return success
+
+    def test_admin_get_clients(self):
+        """Test getting all clients"""
+        print("\n🔍 Testing Get All Clients...")
+        
+        if not self.admin_token:
+            self.log_test("Get all clients", False, "No admin token")
+            return False
+
+        old_token = self.token
+        self.token = self.admin_token
+        
+        success, response = self.run_test("Get all clients", "GET", "admin/clients", 200)
+        
+        if success and isinstance(response, list):
+            self.log_test("Clients list format", True)
+            
+            # Find our test client
+            if self.test_client_id:
+                test_client = next((c for c in response if c.get('id') == self.test_client_id), None)
+                if test_client:
+                    self.log_test("Test client found in list", True)
+                else:
+                    self.log_test("Test client found in list", False, "Test client not found")
+        
+        self.token = old_token
+        return success
+
+    def test_admin_add_credits(self):
+        """Test admin adding credits to client"""
+        print("\n🔍 Testing Admin Add Credits...")
+        
+        if not self.admin_token or not self.test_client_id:
+            self.log_test("Add credits", False, "Missing admin token or client ID")
+            return False
+
+        old_token = self.token
+        self.token = self.admin_token
+        
+        success, response = self.run_test(
+            "Add credits to client",
+            "POST",
+            "admin/credits/add",
+            200,
+            data={
+                "user_id": self.test_client_id,
+                "credits": 50,
+                "note": "Teste de adição"
+            }
+        )
+        
+        if success:
+            if 'new_balance' in response:
+                expected_balance = 70  # 20 initial + 50 added
+                if response['new_balance'] == expected_balance:
+                    self.log_test("Credit balance calculation", True)
+                else:
+                    self.log_test("Credit balance calculation", False, 
+                                f"Expected {expected_balance}, got {response['new_balance']}")
+        
+        self.token = old_token
+        return success
+
+    def test_admin_toggle_client(self):
+        """Test admin activating/deactivating client"""
+        print("\n🔍 Testing Client Activation Toggle...")
+        
+        if not self.admin_token or not self.test_client_id:
+            self.log_test("Toggle client", False, "Missing admin token or client ID")
+            return False
+
+        old_token = self.token
+        self.token = self.admin_token
+        
+        # Deactivate client
+        success, response = self.run_test(
+            "Deactivate client",
+            "PATCH",
+            f"admin/clients/{self.test_client_id}",
+            200,
+            data={"is_active": False}
+        )
+        
+        if success and response.get('is_active') == False:
+            self.log_test("Client deactivation", True)
+            
+            # Reactivate client
+            success, response = self.run_test(
+                "Reactivate client",
+                "PATCH",
+                f"admin/clients/{self.test_client_id}",
+                200,
+                data={"is_active": True}
+            )
+            
+            if success and response.get('is_active') == True:
+                self.log_test("Client reactivation", True)
+            else:
+                self.log_test("Client reactivation", False)
+        
+        self.token = old_token
+        return success
+
+    def test_client_without_credits(self):
+        """Test client search without credits (should get 402 error)"""
+        print("\n🔍 Testing Client Without Credits...")
+        
+        if not self.test_client_id:
+            self.log_test("No credits test", False, "No test client available")
+            return False
+
+        # First, remove all credits from test client
+        old_token = self.token
+        self.token = self.admin_token
+        
+        success, response = self.run_test(
+            "Set client credits to 0",
+            "PATCH",
+            f"admin/clients/{self.test_client_id}",
+            200,
+            data={"credits": 0}
+        )
+        
+        if not success:
+            self.token = old_token
+            return False
+        
+        # Now login as the test client and try to search
+        # First get client details to login
+        success, client = self.run_test("Get client details", "GET", f"admin/clients/{self.test_client_id}", 200)
+        
+        if success:
+            # Login as test client
+            self.token = None
+            client_login_success, login_response = self.run_test(
+                "Test client login",
+                "POST",
+                "auth/login",
+                200,
+                data={
+                    "email": client['email'],
+                    "password": "cliente123"  # From create_client
+                },
+                auth=False
+            )
+            
+            if client_login_success:
+                client_token = login_response['access_token']
+                self.token = client_token
+                
+                # Try to search (should fail with 402)
+                success, _ = self.run_test(
+                    "Search without credits (should fail)",
+                    "POST",
+                    "search",
+                    402,
+                    data={
+                        "search_type": "cpf", 
+                        "query": "123.456.789-00"
+                    }
+                )
+                
+                if success:
+                    self.log_test("No credits error handling", True)
+                else:
+                    self.log_test("No credits error handling", False, "Expected 402 Payment Required")
+        
+        self.token = old_token
+        return success
+
     def test_unauthenticated_access(self):
         """Test endpoints without authentication"""
         print("\n🔍 Testing Authentication Protection...")
@@ -333,6 +612,9 @@ class LocalizeAPITester:
         success, _ = self.run_test("Protected history endpoint", "GET", "search/history", 401, auth=False)
         
         success, _ = self.run_test("Protected stats endpoint", "GET", "search/stats", 401, auth=False)
+        
+        # Test admin endpoints without admin token
+        success, _ = self.run_test("Protected admin dashboard", "GET", "admin/dashboard", 401, auth=False)
         
         # Restore token
         self.token = old_token
