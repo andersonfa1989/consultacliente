@@ -434,36 +434,46 @@ const AdminDashboard = () => {
                                                 <div className="flex items-center gap-4">
                                                     <div className={`w-2 h-2 rounded-full ${client.is_active ? 'bg-emerald-400' : 'bg-red-400'}`} />
                                                     <div>
-                                                        <p className="text-white font-medium">{client.name}</p>
+                                                        <div className="flex items-center gap-2">
+                                                            <p className="text-white font-medium">{client.name}</p>
+                                                            {client.role === 'admin' && (
+                                                                <Badge className="bg-amber-500/20 text-amber-400 border-0 text-xs py-0">
+                                                                    ADMIN
+                                                                </Badge>
+                                                            )}
+                                                        </div>
                                                         <p className="text-slate-500 text-sm">{client.email}</p>
                                                     </div>
                                                 </div>
                                                 <div className="flex items-center gap-4">
                                                     <div className="text-right">
                                                         <p className={`font-mono font-bold ${
+                                                            client.role === 'admin' ? 'text-amber-400' :
                                                             client.credits <= 0 ? 'text-red-400' :
                                                             client.credits < 10 ? 'text-amber-400' : 'text-emerald-400'
                                                         }`}>
-                                                            {client.credits} créditos
+                                                            {client.role === 'admin' ? '∞' : client.credits} créditos
                                                         </p>
                                                         <p className="text-slate-600 text-xs">
                                                             {client.total_searches} consultas
                                                         </p>
                                                     </div>
                                                     <div className="flex gap-1">
-                                                        <Button
-                                                            variant="ghost"
-                                                            size="icon"
-                                                            onClick={() => {
-                                                                setSelectedClient(client);
-                                                                setShowAddCredits(true);
-                                                            }}
-                                                            className="text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10"
-                                                            title="Adicionar créditos"
-                                                            data-testid={`add-credits-${client.id}`}
-                                                        >
-                                                            <Plus className="w-4 h-4" />
-                                                        </Button>
+                                                        {client.role !== 'admin' && (
+                                                            <Button
+                                                                variant="ghost"
+                                                                size="icon"
+                                                                onClick={() => {
+                                                                    setSelectedClient(client);
+                                                                    setShowAddCredits(true);
+                                                                }}
+                                                                className="text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10"
+                                                                title="Adicionar créditos"
+                                                                data-testid={`add-credits-${client.id}`}
+                                                            >
+                                                                <Plus className="w-4 h-4" />
+                                                            </Button>
+                                                        )}
                                                         <Button
                                                             variant="ghost"
                                                             size="icon"
@@ -473,6 +483,19 @@ const AdminDashboard = () => {
                                                             data-testid={`view-client-${client.id}`}
                                                         >
                                                             <Eye className="w-4 h-4" />
+                                                        </Button>
+                                                        <Button
+                                                            variant="ghost"
+                                                            size="icon"
+                                                            onClick={() => handleToggleAdmin(client)}
+                                                            className={client.role === 'admin'
+                                                                ? "text-amber-400 hover:text-slate-400 hover:bg-slate-700"
+                                                                : "text-slate-400 hover:text-amber-400 hover:bg-amber-500/10"
+                                                            }
+                                                            title={client.role === 'admin' ? 'Remover Admin' : 'Tornar Admin'}
+                                                            data-testid={`toggle-admin-${client.id}`}
+                                                        >
+                                                            {client.role === 'admin' ? <ShieldOff className="w-4 h-4" /> : <Shield className="w-4 h-4" />}
                                                         </Button>
                                                         <Button
                                                             variant="ghost"
