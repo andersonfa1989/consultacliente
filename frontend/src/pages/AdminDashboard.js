@@ -35,7 +35,10 @@ import {
     Loader2,
     RefreshCw,
     Clock,
-    TrendingUp
+    TrendingUp,
+    Shield,
+    ShieldOff,
+    Home
 } from 'lucide-react';
 
 const API_URL = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -48,6 +51,7 @@ const AdminDashboard = () => {
     const [loading, setLoading] = useState(true);
     const [showCreateClient, setShowCreateClient] = useState(false);
     const [showAddCredits, setShowAddCredits] = useState(false);
+    const [showAllUsers, setShowAllUsers] = useState(false);
     const [selectedClient, setSelectedClient] = useState(null);
     const [formLoading, setFormLoading] = useState(false);
 
