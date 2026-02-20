@@ -156,6 +156,30 @@ class LocalizeAPITester:
             return True
         return False
 
+    def test_search_without_credits(self):
+        """Test search when user has no credits"""
+        print("\n🔍 Testing Search Without Credits...")
+        
+        if not self.token:
+            self.log_test("Search without credits", False, "No authentication token")
+            return False
+
+        # Test with a valid CPF format - should fail with 402
+        test_cpf = "123.456.789-00"
+        
+        success, response = self.run_test(
+            "Search without credits (should fail 402)",
+            "POST",
+            "search",
+            402,
+            data={
+                "search_type": "cpf",
+                "query": test_cpf
+            }
+        )
+        
+        return success
+
     def test_search_by_cpf(self):
         """Test person search by CPF"""
         print("\n🔍 Testing Search by CPF...")
