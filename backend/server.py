@@ -676,7 +676,7 @@ async def create_client(data: CreateClientRequest, admin: dict = Depends(get_adm
 @api_router.get("/admin/clients/{user_id}", response_model=UserFullResponse)
 async def get_client(user_id: str, admin: dict = Depends(get_admin_user)):
     """Get a specific client"""
-    user = await db.users.find_one({"id": user_id, "role": {"$ne": "admin"}}, {"_id": 0, "password": 0})
+    user = await db.users.find_one({"id": user_id}, {"_id": 0, "password": 0})
     if not user:
         raise HTTPException(status_code=404, detail="Cliente não encontrado")
     
@@ -694,16 +694,25 @@ async def get_client(user_id: str, admin: dict = Depends(get_admin_user)):
 
 @api_router.patch("/admin/clients/{user_id}", response_model=UserFullResponse)
 async def update_client(user_id: str, data: UpdateClientRequest, admin: dict = Depends(get_admin_user)):
-    """Update client details"""
-    user = await db.users.find_one({"id": user_id, "role": {"$ne": "admin"}}, {"_id": 0})
+    """Update client details including role"""
+    user = await db.users.find_one({"id": user_id}, {"_id": 0})
     if not user:
         raise HTTPException(status_code=404, detail="Cliente não encontrado")
+    
+    # Prevent modifying your own account
+    if user_id == admin["id"]:
+        raise HTTPException(status_code=400, detail="Você não pode modificar sua própria conta")
     
     update_data = {}
     if data.name is not None:
         update_data["name"] = data.name
     if data.is_active is not None:
         update_data["is_active"] = data.is_active
+    if data.role is not None and data.role in ["admin", "user"]:
+        update_data["role"] = data.role
+        # If promoting to admin, give unlimited credits
+        if data.role == "admin":
+            update_data["credits"] = 999999
     if data.credits is not None:
         old_credits = user.get("credits", 0)
         update_data["credits"] = data.credits
