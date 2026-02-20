@@ -5,6 +5,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
 import { toast } from 'sonner';
 import { 
     Search, 
@@ -16,7 +17,10 @@ import {
     Phone,
     MapPin,
     ChevronRight,
-    BarChart3
+    BarChart3,
+    Coins,
+    AlertTriangle,
+    Settings
 } from 'lucide-react';
 
 const API_URL = `${process.env.REACT_APP_BACKEND_URL}/api`;
