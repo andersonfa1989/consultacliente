@@ -599,12 +599,16 @@ async def get_search_stats(current_user: dict = Depends(get_current_user)):
 # ==================== ADMIN ROUTES ====================
 
 @api_router.get("/admin/clients", response_model=List[UserFullResponse])
-async def get_all_clients(admin: dict = Depends(get_admin_user)):
-    """Get all clients (non-admin users)"""
+async def get_all_clients(include_admins: bool = False, admin: dict = Depends(get_admin_user)):
+    """Get all clients (optionally include admins)"""
+    query = {} if include_admins else {"role": {"$ne": "admin"}}
     users = await db.users.find(
-        {"role": {"$ne": "admin"}},
+        query,
         {"_id": 0, "password": 0}
     ).sort("created_at", -1).to_list(1000)
+    
+    # Exclude the current admin from the list
+    users = [u for u in users if u["id"] != admin["id"]]
     
     return [UserFullResponse(
         id=u["id"],
