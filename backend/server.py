@@ -403,6 +403,13 @@ async def search_person(request: SearchRequest, current_user: dict = Depends(get
     Search for a person by CPF or Name.
     Returns MOCKED data simulating the Assertiva API structure.
     """
+    # Validate query
+    if not request.query or not request.query.strip():
+        raise HTTPException(status_code=400, detail="O campo de busca não pode estar vazio")
+    
+    if request.search_type not in ["cpf", "nome"]:
+        raise HTTPException(status_code=400, detail="Tipo de busca inválido. Use 'cpf' ou 'nome'")
+    
     results = []
     
     if request.search_type == "cpf":
