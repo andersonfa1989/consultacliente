@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-02-20T17:58:11.174371",
-  "total_tests": 36,
-  "passed_tests": 32,
-  "success_rate": "88.9%",
+  "timestamp": "2026-02-20T18:37:55.475868",
+  "total_tests": 47,
+  "passed_tests": 39,
+  "success_rate": "83.0%",
   "results": [
     {
       "name": "Root endpoint",
@@ -15,14 +15,174 @@
       "details": "Status: 200"
     },
     {
-      "name": "User registration",
+      "name": "Admin login",
       "status": "PASS",
       "details": "Status: 200"
     },
     {
-      "name": "User registration",
+      "name": "Admin role verification",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Get admin dashboard",
       "status": "PASS",
       "details": "Status: 200"
+    },
+    {
+      "name": "Dashboard - clients section",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Dashboard - searches section",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Dashboard - credits section",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Dashboard - alerts section",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Dashboard - recent_activity section",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Dashboard clients - total",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Dashboard clients - active",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Dashboard clients - inactive",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Dashboard clients - low_credits",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Dashboard clients - zero_credits",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Create new client",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Created client - id field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Created client - name field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Created client - email field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Created client - credits field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Created client - is_active field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Client initial credits",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Get all clients",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Clients list format",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Test client found in list",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Add credits to client",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Credit balance calculation",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Deactivate client",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Client deactivation",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Reactivate client",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Client reactivation",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Set client credits to 0",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Get client details",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Test client login",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Search without credits (should fail)",
+      "status": "PASS",
+      "details": "Status: 402"
+    },
+    {
+      "name": "No credits error handling",
+      "status": "PASS",
+      "details": null
     },
     {
       "name": "User registration",
@@ -41,133 +201,23 @@
     },
     {
       "name": "Search by CPF",
-      "status": "PASS",
-      "details": "Status: 200"
-    },
-    {
-      "name": "CPF search - cpf field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "CPF search - nome field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "CPF search - telefones field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "CPF search - enderecos field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "CPF search - WhatsApp field",
-      "status": "PASS",
-      "details": null
+      "status": "FAIL",
+      "details": "Expected 200, got 402"
     },
     {
       "name": "Search by Name",
-      "status": "PASS",
-      "details": "Status: 200"
-    },
-    {
-      "name": "Name search - Results returned",
-      "status": "PASS",
-      "details": "Found 4 results"
-    },
-    {
-      "name": "Name search - cpf field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "Name search - nome field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "Name search - telefones field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "Name search - enderecos field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "Name search - historico_profissional field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "Get search history",
-      "status": "PASS",
-      "details": "Status: 200"
-    },
-    {
-      "name": "Search history - Response format",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "History item - id field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "History item - search_type field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "History item - query field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "History item - timestamp field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "Get search stats",
-      "status": "PASS",
-      "details": "Status: 200"
-    },
-    {
-      "name": "Stats - total_searches field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "Stats - total_results field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "Stats - cpf_searches field",
-      "status": "PASS",
-      "details": null
-    },
-    {
-      "name": "Stats - name_searches field",
-      "status": "PASS",
-      "details": null
+      "status": "FAIL",
+      "details": "Expected 200, got 402"
     },
     {
       "name": "Invalid CPF format",
-      "status": "PASS",
-      "details": "Status: 200"
+      "status": "FAIL",
+      "details": "Expected 200, got 402"
     },
     {
       "name": "Empty search query",
       "status": "FAIL",
-      "details": "Expected 200, got 520"
+      "details": "Expected 200, got 400"
     },
     {
       "name": "Protected search endpoint",
@@ -181,6 +231,11 @@
     },
     {
       "name": "Protected stats endpoint",
+      "status": "FAIL",
+      "details": "Expected 401, got 403"
+    },
+    {
+      "name": "Protected admin dashboard",
       "status": "FAIL",
       "details": "Expected 401, got 403"
     }
