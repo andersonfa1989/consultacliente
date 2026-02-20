@@ -1,0 +1,139 @@
+{
+  "design_identity": {
+    "name": "E1 Tactical OSINT",
+    "tone": "Precision, Authority, Speed, Clarity",
+    "description": "A high-performance data dashboard for professional investigators. Eliminates visual noise to focus purely on the target data. Uses a 'Tactical Dark' theme inspired by modern developer tools and cyberpunk interfaces.",
+    "emotional_response": "The user feels like a powerful operator with instant access to information."
+  },
+  "color_palette": {
+    "theme": "dark",
+    "background": {
+      "base": "hsl(222, 47%, 11%)",
+      "surface": "hsl(217, 33%, 17%)",
+      "surface_highlight": "hsl(217, 33%, 22%)"
+    },
+    "text": {
+      "primary": "hsl(210, 40%, 98%)",
+      "secondary": "hsl(215, 20%, 65%)",
+      "muted": "hsl(215, 20%, 40%)"
+    },
+    "brand": {
+      "primary": "hsl(217, 91%, 60%)",
+      "primary_hover": "hsl(217, 91%, 50%)",
+      "accent": "hsl(180, 100%, 50%)"
+    },
+    "semantic": {
+      "success": "hsl(142, 71%, 45%)",
+      "warning": "hsl(45, 93%, 47%)",
+      "error": "hsl(0, 84%, 60%)",
+      "info": "hsl(217, 91%, 60%)"
+    },
+    "border": {
+      "default": "hsl(217, 33%, 25%)",
+      "active": "hsl(217, 91%, 60%)"
+    }
+  },
+  "typography": {
+    "font_family": {
+      "sans": "Inter, system-ui, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    },
+    "scale": {
+      "xs": "0.75rem",
+      "sm": "0.875rem",
+      "base": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.25rem",
+      "2xl": "1.5rem",
+      "3xl": "1.875rem",
+      "4xl": "2.25rem",
+      "5xl": "3rem"
+    },
+    "usage": {
+      "headings": "font-sans font-bold tracking-tight text-white",
+      "body": "font-sans text-slate-300",
+      "data_values": "font-mono text-white tracking-wide",
+      "labels": "font-sans text-xs uppercase tracking-wider text-slate-500 font-semibold"
+    }
+  },
+  "layout_patterns": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "dashboard_grid": "grid grid-cols-1 md:grid-cols-12 gap-6",
+    "card_structure": "bg-slate-900 border border-slate-800 rounded-lg p-6 shadow-sm",
+    "section_spacing": "space-y-8"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md shadow-lg shadow-blue-500/20 transition-all active:scale-95",
+      "secondary": "bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium py-2 px-4 rounded-md transition-all active:scale-95",
+      "ghost": "hover:bg-slate-800 text-slate-400 hover:text-white font-medium py-2 px-4 rounded-md transition-colors"
+    },
+    "inputs": {
+      "search_hero": "w-full bg-slate-950/50 border-2 border-slate-800 focus:border-blue-500 text-lg px-6 py-4 rounded-xl shadow-inner transition-all placeholder:text-slate-600 text-white",
+      "default": "bg-slate-950 border border-slate-800 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded-md px-3 py-2 text-sm text-white placeholder:text-slate-500"
+    },
+    "cards": {
+      "data_card": "group relative bg-slate-900 border border-slate-800 rounded-lg overflow-hidden hover:border-slate-700 transition-colors",
+      "highlight_card": "bg-gradient-to-br from-slate-900 to-slate-900 border border-blue-500/30 shadow-[0_0_15px_rgba(59,130,246,0.1)] rounded-lg"
+    },
+    "badges": {
+      "whatsapp": "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-500 border border-emerald-500/20",
+      "default": "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700"
+    }
+  },
+  "visual_enhancers": {
+    "textures": {
+      "grid_pattern": "bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]",
+      "noise": "opacity-[0.03] pointer-events-none fixed inset-0 z-50 mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"
+    },
+    "effects": {
+      "glow": "shadow-[0_0_20px_rgba(59,130,246,0.3)]",
+      "glass": "backdrop-blur-md bg-slate-900/80 border-b border-slate-800/50"
+    }
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "stroke-width={1.5} className='text-slate-400 group-hover:text-blue-400 transition-colors'",
+    "size": {
+      "sm": 16,
+      "md": 20,
+      "lg": 24,
+      "xl": 32
+    }
+  },
+  "animation": {
+    "transitions": "transition-all duration-200 ease-in-out",
+    "hover": "hover:translate-y-[-2px]"
+  },
+  "universal_guidelines": [
+    "Always use the 'Tactical Dark' theme. Do not implement a light mode.",
+    "Use 'JetBrains Mono' for ALL data fields (CPF, Phone, Date, Zip).",
+    "Use 'Inter' for UI labels and navigational text.",
+    "Prioritize data density. Avoid excessive whitespace in data grids.",
+    "Use color sparingly. 90% of the UI should be slate/grey. Use Blue for actions and Green for success (WhatsApp).",
+    "Ensure all interactive elements have a clear :focus-visible state for keyboard navigation.",
+    "Loading states must use skeletons (animate-pulse) matching the layout, not spinners.",
+    "Feedback is critical. Show success/error toasts for all data fetches.",
+    "The 'Search' input on the dashboard is the primary focus. Make it prominent (text-lg or text-xl).",
+    "Results should be presented in distinct 'blocks' (Personal Info, Contact, Work, Address) for easy scanning."
+  ],
+  "image_assets": {
+      "logo_placeholder": "https://placehold.co/400x100/0f172a/3b82f6?text=SEARCH+APP",
+      "avatar_placeholder": "https://placehold.co/200x200/1e293b/cbd5e1?text=User"
+  },
+  "instructions_to_main_agent": [
+      "Overwrite the tailwind.config.js theme colors with the specific HSL values provided in 'color_palette'.",
+      "Update index.css to import the required fonts (JetBrains Mono and Inter) from Google Fonts.",
+      "Install 'lucide-react' for icons.",
+      "Implement the 'Search Hero' input component exactly as described.",
+      "Use the 'Bento' grid layout for the dashboard: Search (Top Full), Recent Searches (Left Col), Quick Stats (Right Col).",
+      "For the Results Page, use a sticky sidebar for navigation anchor links (Personal, Phones, etc.) if content is long."
+  ]
+}
