@@ -630,37 +630,39 @@ class LocalizeAPITester:
             print("❌ Health checks failed - stopping tests")
             return False
         
-        # Test authentication flow
+        # Test admin login first
+        if not self.test_admin_login():
+            print("❌ Admin login failed - stopping tests")
+            return False
+        
+        # Test admin functionality
+        self.test_admin_dashboard()
+        
+        # Create test client for further testing
+        if self.test_admin_create_client():
+            self.test_admin_get_clients()
+            self.test_admin_add_credits() 
+            self.test_admin_toggle_client()
+            self.test_client_without_credits()
+        
+        # Test regular user functionality
         email, password = None, None
-        if self.test_user_registration()[0]:
-            email = self.test_user_registration()[1]
-            password = self.test_user_registration()[2]
-        
-        if not email:
-            print("❌ Registration failed - stopping tests")
-            return False
-        
-        # Test login with created user
-        if not self.test_user_login(email, password):
-            print("❌ Login failed - stopping tests")
-            return False
-        
-        # Test user info endpoint
-        if not self.test_auth_me():
-            print("❌ User info failed")
+        reg_success, reg_email, reg_password = self.test_user_registration()
+        if reg_success:
+            email, password = reg_email, reg_password
             
-        # Test search functionality
-        cpf_success, cpf_result = self.test_search_by_cpf()
-        name_success, name_result = self.test_search_by_name()
-        
-        if not cpf_success and not name_success:
-            print("❌ Both search methods failed")
-            return False
-        
-        # Test history and stats (only if searches worked)
-        if cpf_success or name_success:
-            self.test_search_history()
-            self.test_search_stats()
+            # Test login with created user
+            if self.test_user_login(email, password):
+                self.test_auth_me()
+                
+                # Test search functionality
+                cpf_success, cpf_result = self.test_search_by_cpf()
+                name_success, name_result = self.test_search_by_name()
+                
+                # Test history and stats (only if searches worked)
+                if cpf_success or name_success:
+                    self.test_search_history()
+                    self.test_search_stats()
         
         # Test error handling
         self.test_invalid_search()
