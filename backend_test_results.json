@@ -1,0 +1,188 @@
+{
+  "timestamp": "2026-02-20T17:58:11.174371",
+  "total_tests": 36,
+  "passed_tests": 32,
+  "success_rate": "88.9%",
+  "results": [
+    {
+      "name": "Root endpoint",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Health check",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "User registration",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "User registration",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "User registration",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "User login",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Get user info",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Search by CPF",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "CPF search - cpf field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "CPF search - nome field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "CPF search - telefones field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "CPF search - enderecos field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "CPF search - WhatsApp field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Search by Name",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Name search - Results returned",
+      "status": "PASS",
+      "details": "Found 4 results"
+    },
+    {
+      "name": "Name search - cpf field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Name search - nome field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Name search - telefones field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Name search - enderecos field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Name search - historico_profissional field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Get search history",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Search history - Response format",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "History item - id field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "History item - search_type field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "History item - query field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "History item - timestamp field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Get search stats",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Stats - total_searches field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Stats - total_results field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Stats - cpf_searches field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Stats - name_searches field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Invalid CPF format",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Empty search query",
+      "status": "FAIL",
+      "details": "Expected 200, got 520"
+    },
+    {
+      "name": "Protected search endpoint",
+      "status": "FAIL",
+      "details": "Expected 401, got 403"
+    },
+    {
+      "name": "Protected history endpoint",
+      "status": "FAIL",
+      "details": "Expected 401, got 403"
+    },
+    {
+      "name": "Protected stats endpoint",
+      "status": "FAIL",
+      "details": "Expected 401, got 403"
+    }
+  ]
+}
