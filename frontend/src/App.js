@@ -103,6 +103,24 @@ function AppRoutes() {
                 }
             />
 
+            {/* Admin Routes */}
+            <Route
+                path="/admin"
+                element={
+                    <ProtectedRoute>
+                        <AdminDashboard />
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/admin/clients/:clientId"
+                element={
+                    <ProtectedRoute>
+                        <ClientDetails />
+                    </ProtectedRoute>
+                }
+            />
+
             {/* Default Redirect */}
             <Route path="/" element={<Navigate to="/login" replace />} />
             <Route path="*" element={<Navigate to="/login" replace />} />
