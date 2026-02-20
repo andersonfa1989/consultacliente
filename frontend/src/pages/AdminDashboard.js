@@ -72,7 +72,7 @@ const AdminDashboard = () => {
         try {
             const [dashboardRes, clientsRes] = await Promise.all([
                 axios.get(`${API_URL}/admin/dashboard`),
-                axios.get(`${API_URL}/admin/clients`)
+                axios.get(`${API_URL}/admin/clients?include_admins=${showAllUsers}`)
             ]);
             setDashboard(dashboardRes.data);
             setClients(clientsRes.data);
@@ -82,6 +82,10 @@ const AdminDashboard = () => {
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        fetchData();
+    }, [showAllUsers]);
 
     const handleCreateClient = async (e) => {
         e.preventDefault();
