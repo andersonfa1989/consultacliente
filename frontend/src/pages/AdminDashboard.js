@@ -137,6 +137,19 @@ const AdminDashboard = () => {
         }
     };
 
+    const handleToggleAdmin = async (client) => {
+        const newRole = client.role === 'admin' ? 'user' : 'admin';
+        try {
+            await axios.patch(`${API_URL}/admin/clients/${client.id}`, {
+                role: newRole
+            });
+            toast.success(`${client.name} agora é ${newRole === 'admin' ? 'Administrador' : 'Cliente'}`);
+            fetchData();
+        } catch (error) {
+            toast.error(error.response?.data?.detail || 'Erro ao atualizar permissões');
+        }
+    };
+
     const handleLogout = () => {
         logout();
         navigate('/login');
