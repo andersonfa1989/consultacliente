@@ -391,6 +391,111 @@ def generate_mock_person(cpf: str = None, nome: str = None) -> PersonResult:
         emails=emails
     )
 
+# ==================== INFOSIMPLES API ====================
+
+async def consulta_infosimples_cpf(cpf: str, birthdate: str = None) -> dict:
+    """
+    Consulta CPF na API da InfoSimples (Receita Federal).
+    Retorna dados reais se disponível, ou None em caso de erro.
+    """
+    if not INFOSIMPLES_TOKEN:
+        return None
+    
+    # Limpar CPF
+    cpf_limpo = cpf.replace(".", "").replace("-", "")
+    
+    params = {
+        "cpf": cpf_limpo,
+        "token": INFOSIMPLES_TOKEN
+    }
+    
+    # Se tiver data de nascimento, adiciona
+    if birthdate:
+        params["birthdate"] = birthdate
+    
+    try:
+        async with httpx.AsyncClient(timeout=30.0) as client:
+            response = await client.get(
+                f"{INFOSIMPLES_BASE_URL}/receita-federal/cpf",
+                params=params
+            )
+            data = response.json()
+            
+            # Verificar se a consulta foi bem sucedida
+            if data.get("code") == 200 and data.get("data"):
+                return data["data"][0] if isinstance(data["data"], list) else data["data"]
+            else:
+                logging.warning(f"InfoSimples error: {data.get('code_message', 'Unknown error')}")
+                return None
+    except Exception as e:
+        logging.error(f"InfoSimples API error: {e}")
+        return None
+
+def convert_infosimples_to_person(data: dict, cpf: str) -> PersonResult:
+    """
+    Converte resposta da InfoSimples para o formato PersonResult.
+    Como InfoSimples não tem telefone, geramos dados mockados para complementar.
+    """
+    # Extrair dados da InfoSimples
+    nome = data.get("nome", "").upper()
+    data_nascimento = data.get("data_nascimento", "")
+    situacao = data.get("situacao_cadastral", {})
+    situacao_texto = situacao.get("descricao", "REGULAR") if isinstance(situacao, dict) else str(situacao)
+    
+    # Calcular idade
+    idade = 0
+    if data_nascimento:
+        try:
+            parts = data_nascimento.split("/")
+            if len(parts) == 3:
+                ano = int(parts[2])
+                idade = 2026 - ano
+        except:
+            pass
+    
+    # Gerar dados complementares (telefone, endereço, etc.) pois InfoSimples básica não tem
+    # Usar dados mockados para complementar
+    num_phones = random.randint(1, 2)
+    phones = []
+    for i in range(num_phones):
+        is_mobile = i == 0
+        phones.append(PhoneInfo(
+            numero=generate_phone(is_mobile),
+            tipo="movel" if is_mobile else "fixo",
+            relacao="Direto" if i == 0 else "Referência",
+            has_whatsapp=is_mobile,
+            has_whatsapp_business=False,
+            hotphone=is_mobile
+        ))
+    
+    # Endereço mockado (InfoSimples básica não tem)
+    uf = random.choice(list(CITIES.keys()))
+    addresses = [AddressInfo(
+        tipo_logradouro="R",
+        logradouro=random.choice(STREETS).upper(),
+        numero=str(random.randint(1, 2000)),
+        complemento=None,
+        bairro="CENTRO",
+        cidade=random.choice(CITIES[uf]),
+        uf=uf,
+        cep=f"{random.randint(10000, 99999)}-{random.randint(100, 999)}"
+    )]
+    
+    return PersonResult(
+        cpf=cpf,
+        nome=nome,
+        sexo="Não informado",  # InfoSimples não retorna
+        data_nascimento=data_nascimento,
+        idade=idade,
+        nome_mae=None,  # InfoSimples básica não retorna
+        naturalidade=None,
+        situacao_cadastral=situacao_texto.upper(),
+        telefones=phones,  # MOCKADO - InfoSimples não tem telefone
+        enderecos=addresses,  # MOCKADO - InfoSimples básica não tem endereço
+        historico_profissional=[],
+        emails=[]
+    )
+
 # ==================== AUTH ROUTES ====================
 
 @api_router.post("/auth/register", response_model=TokenResponse)
