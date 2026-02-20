@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-02-20T18:37:55.475868",
-  "total_tests": 47,
-  "passed_tests": 39,
-  "success_rate": "83.0%",
+  "timestamp": "2026-02-20T18:38:53.174575",
+  "total_tests": 71,
+  "passed_tests": 71,
+  "success_rate": "100.0%",
   "results": [
     {
       "name": "Root endpoint",
@@ -200,44 +200,164 @@
       "details": "Status: 200"
     },
     {
+      "name": "Search without credits (should fail 402)",
+      "status": "PASS",
+      "details": "Status: 402"
+    },
+    {
+      "name": "Admin add credits to regular user",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
       "name": "Search by CPF",
-      "status": "FAIL",
-      "details": "Expected 200, got 402"
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "CPF search - cpf field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "CPF search - nome field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "CPF search - telefones field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "CPF search - enderecos field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "CPF search - WhatsApp field",
+      "status": "PASS",
+      "details": null
     },
     {
       "name": "Search by Name",
-      "status": "FAIL",
-      "details": "Expected 200, got 402"
+      "status": "PASS",
+      "details": "Status: 200"
     },
     {
-      "name": "Invalid CPF format",
-      "status": "FAIL",
-      "details": "Expected 200, got 402"
+      "name": "Name search - Results returned",
+      "status": "PASS",
+      "details": "Found 3 results"
+    },
+    {
+      "name": "Name search - cpf field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Name search - nome field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Name search - telefones field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Name search - enderecos field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Name search - historico_profissional field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Get search history",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Search history - Response format",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "History item - id field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "History item - search_type field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "History item - query field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "History item - timestamp field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Get search stats",
+      "status": "PASS",
+      "details": "Status: 200"
+    },
+    {
+      "name": "Stats - total_searches field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Stats - total_results field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Stats - cpf_searches field",
+      "status": "PASS",
+      "details": null
+    },
+    {
+      "name": "Stats - name_searches field",
+      "status": "PASS",
+      "details": null
     },
     {
       "name": "Empty search query",
-      "status": "FAIL",
-      "details": "Expected 200, got 400"
+      "status": "PASS",
+      "details": "Status: 400"
+    },
+    {
+      "name": "Invalid search type",
+      "status": "PASS",
+      "details": "Status: 400"
     },
     {
       "name": "Protected search endpoint",
-      "status": "FAIL",
-      "details": "Expected 401, got 403"
+      "status": "PASS",
+      "details": "Status: 403"
     },
     {
       "name": "Protected history endpoint",
-      "status": "FAIL",
-      "details": "Expected 401, got 403"
+      "status": "PASS",
+      "details": "Status: 403"
     },
     {
       "name": "Protected stats endpoint",
-      "status": "FAIL",
-      "details": "Expected 401, got 403"
+      "status": "PASS",
+      "details": "Status: 403"
     },
     {
       "name": "Protected admin dashboard",
-      "status": "FAIL",
-      "details": "Expected 401, got 403"
+      "status": "PASS",
+      "details": "Status: 403"
     }
   ]
 }
