@@ -657,14 +657,37 @@ class LocalizeAPITester:
             if self.test_user_login(email, password):
                 self.test_auth_me()
                 
-                # Test search functionality
-                cpf_success, cpf_result = self.test_search_by_cpf()
-                name_success, name_result = self.test_search_by_name()
+                # Test search without credits first (should fail with 402)
+                self.test_search_without_credits()
                 
-                # Test history and stats (only if searches worked)
-                if cpf_success or name_success:
-                    self.test_search_history()
-                    self.test_search_stats()
+                # Add credits to user via admin
+                if self.admin_token and self.user_id:
+                    old_token = self.token
+                    self.token = self.admin_token
+                    
+                    success, response = self.run_test(
+                        "Admin add credits to regular user",
+                        "POST",
+                        "admin/credits/add",
+                        200,
+                        data={
+                            "user_id": self.user_id,
+                            "credits": 10,
+                            "note": "Test credits"
+                        }
+                    )
+                    
+                    self.token = old_token
+                    
+                    if success:
+                        # Now test search functionality with credits
+                        cpf_success, cpf_result = self.test_search_by_cpf()
+                        name_success, name_result = self.test_search_by_name()
+                        
+                        # Test history and stats (only if searches worked)
+                        if cpf_success or name_success:
+                            self.test_search_history()
+                            self.test_search_stats()
         
         # Test error handling
         self.test_invalid_search()
