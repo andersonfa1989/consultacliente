@@ -1,58 +1,62 @@
 # PRD - Sistema Localize
 
 ## Problema Original
-Criar um site de consulta de pessoas pelo nome completo ou CPF para encontrar número de telefone WhatsApp. O sistema deve mostrar:
-- Telefones com indicação se tem WhatsApp
-- Endereço atual e onde nasceu
-- Data de nascimento
-- Onde trabalha/histórico profissional
-
-Sistema baseado na estrutura da API Assertiva.
+Criar um site de consulta de pessoas pelo nome completo ou CPF para encontrar número de telefone WhatsApp, com sistema de administração e controle de créditos por consulta.
 
 ## Arquitetura
 
 ### Backend (FastAPI)
 - **Autenticação**: JWT com bcrypt para hash de senhas
-- **Banco de Dados**: MongoDB (users, search_history)
-- **Endpoints**:
-  - POST /api/auth/register - Cadastro de usuários
-  - POST /api/auth/login - Login
-  - GET /api/auth/me - Dados do usuário logado
-  - POST /api/search - Busca por CPF ou Nome
-  - GET /api/search/history - Histórico de consultas
-  - GET /api/search/stats - Estatísticas do usuário
+- **Banco de Dados**: MongoDB (users, search_history, credit_transactions)
+- **Roles**: admin e user
+- **Sistema de Créditos**: 1 consulta = 1 crédito
 
 ### Frontend (React + Tailwind)
 - **Design**: "Tactical OSINT" - tema escuro profissional
 - **Fontes**: Inter (UI) + JetBrains Mono (dados)
-- **Páginas**:
-  - Login/Register
-  - Dashboard (busca + estatísticas)
-  - Results (detalhes da pessoa)
-  - History (histórico de consultas)
 
 ## User Personas
-1. **Profissional de Cobrança**: Precisa localizar devedores rapidamente
-2. **Equipe de Vendas**: Busca contatos de clientes potenciais
-3. **Investigador**: Verifica dados cadastrais para confirmação de identidade
+1. **Administrador**: Gerencia clientes, adiciona créditos, monitora uso
+2. **Cliente/Usuário**: Faz consultas usando créditos disponíveis
 
 ## O que foi Implementado (20/02/2026)
-- ✅ Sistema completo de autenticação (registro/login/logout)
-- ✅ Dashboard com busca por CPF e Nome
-- ✅ Formatação automática de CPF
-- ✅ Página de resultados com dados completos
-- ✅ Indicadores visuais de WhatsApp (badges verdes)
-- ✅ Botão "Abrir" para iniciar conversa no WhatsApp
-- ✅ Botão de copiar número de telefone
-- ✅ Histórico de consultas com agrupamento por data
-- ✅ Estatísticas de uso no dashboard
-- ✅ Design "Tactical OSINT" com tema escuro
-- ✅ Responsivo para mobile e desktop
+
+### Sistema de Autenticação
+- ✅ Login/Registro com JWT
+- ✅ Roles: admin e user
+- ✅ Admin criado automaticamente no startup
+
+### Painel Administrativo
+- ✅ Dashboard com estatísticas (clientes, consultas, créditos)
+- ✅ Lista de clientes com status
+- ✅ Criar novo cliente com créditos iniciais
+- ✅ Adicionar créditos a clientes
+- ✅ Ver detalhes do cliente (consultas e transações)
+- ✅ Ativar/desativar clientes
+- ✅ Alertas de clientes com créditos baixos
+- ✅ Atividade recente
+
+### Sistema de Créditos
+- ✅ 1 consulta = 1 crédito consumido
+- ✅ Histórico de transações de créditos
+- ✅ Alerta quando créditos < 10
+- ✅ Bloqueio de consulta quando créditos = 0 (erro 402)
+- ✅ Admin tem créditos ilimitados
+
+### Consultas
+- ✅ Busca por CPF ou Nome
+- ✅ Resultados com telefones (WhatsApp destacado)
+- ✅ Endereços e histórico profissional
+- ✅ Botão para abrir WhatsApp
+- ✅ Histórico de consultas
 
 ## NOTA IMPORTANTE: DADOS MOCKADOS
-Os dados de pessoas são **MOCKADOS/SIMULADOS**. O sistema gera dados aleatórios seguindo a estrutura da API Assertiva. Para usar dados reais, é necessário:
-1. Obter credenciais da API Assertiva (Client ID + Client Secret)
-2. Substituir a função `generate_mock_person()` por chamadas reais à API
+Os dados de pessoas são **MOCKADOS/SIMULADOS**. Para usar dados reais:
+1. Contratar API da Assertiva, BigData Corp ou Serasa
+2. Integrar no endpoint /api/search
+
+## Credenciais Padrão
+- **Admin**: admin@localize.com / admin123
 
 ## Backlog Priorizado
 
@@ -60,21 +64,20 @@ Os dados de pessoas são **MOCKADOS/SIMULADOS**. O sistema gera dados aleatório
 - Nenhum item pendente
 
 ### P1 (Alta Prioridade)
-- [ ] Integração com API Assertiva real (quando credenciais disponíveis)
-- [ ] Validação de CPF (algoritmo de verificação)
+- [ ] Integração com API Assertiva real
+- [ ] Sistema de cobrança automática (Stripe/PIX)
 - [ ] Exportar resultados em PDF
 
 ### P2 (Média Prioridade)
-- [ ] Filtros avançados na busca por nome (UF, cidade)
-- [ ] Cache de consultas para evitar custos duplicados
-- [ ] Sistema de créditos/cobrança por consulta
+- [ ] Pacotes de créditos pré-definidos
+- [ ] Dashboard com gráficos de uso
+- [ ] Notificações por email
 
 ### P3 (Baixa Prioridade)
-- [ ] Relatórios de uso mensal
-- [ ] Integração com sistemas de CRM
 - [ ] API para integração com outros sistemas
+- [ ] Multi-tenancy (múltiplas empresas)
 
 ## Próximos Passos
-1. Obter credenciais da API Assertiva
-2. Implementar integração real com a API
-3. Adicionar sistema de créditos/cobrança
+1. Contratar API de dados (Assertiva recomendada)
+2. Implementar cobrança automática
+3. Configurar notificações por email
