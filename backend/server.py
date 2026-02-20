@@ -13,6 +13,7 @@ from datetime import datetime, timezone, timedelta
 import jwt
 import bcrypt
 import random
+import httpx
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -31,6 +32,10 @@ JWT_EXPIRATION_HOURS = 24
 ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'admin@localize.com')
 ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'admin123')
 LOW_CREDITS_THRESHOLD = 10  # Alert when credits below this
+
+# InfoSimples API Config
+INFOSIMPLES_TOKEN = os.environ.get('INFOSIMPLES_TOKEN', '')
+INFOSIMPLES_BASE_URL = "https://api.infosimples.com/api/v2/consultas"
 
 # Create the main app
 app = FastAPI(title="Localize - Sistema de Consulta de Pessoas")
