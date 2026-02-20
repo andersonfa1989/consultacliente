@@ -320,27 +320,27 @@ class LocalizeAPITester:
             self.log_test("Invalid search", False, "No authentication token")
             return
 
-        # Test invalid CPF format
-        success, _ = self.run_test(
-            "Invalid CPF format",
-            "POST",
-            "search",
-            200,  # Should still return results for mock data
-            data={
-                "search_type": "cpf",
-                "query": "invalid-cpf"
-            }
-        )
-
-        # Test empty search
+        # Test empty search - should return 400
         success, _ = self.run_test(
             "Empty search query",
             "POST",
             "search",
-            200,  # Should still return results for mock data
+            400,
             data={
                 "search_type": "nome",
                 "query": ""
+            }
+        )
+
+        # Test invalid search type
+        success, _ = self.run_test(
+            "Invalid search type",
+            "POST",
+            "search",
+            400,
+            data={
+                "search_type": "invalid",
+                "query": "test"
             }
         )
 
