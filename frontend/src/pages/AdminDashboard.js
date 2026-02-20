@@ -323,10 +323,25 @@ const AdminDashboard = () => {
                     {/* Clients List */}
                     <div className="lg:col-span-2">
                         <div className="flex items-center justify-between mb-4">
-                            <h2 className="text-lg font-semibold text-white flex items-center gap-2">
-                                <Users className="w-5 h-5 text-blue-400" />
-                                Clientes
-                            </h2>
+                            <div className="flex items-center gap-4">
+                                <h2 className="text-lg font-semibold text-white flex items-center gap-2">
+                                    <Users className="w-5 h-5 text-blue-400" />
+                                    {showAllUsers ? 'Todos os Usuários' : 'Clientes'}
+                                </h2>
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={() => setShowAllUsers(!showAllUsers)}
+                                    className={showAllUsers 
+                                        ? "text-amber-400 hover:text-amber-300" 
+                                        : "text-slate-400 hover:text-white"
+                                    }
+                                    data-testid="toggle-show-admins"
+                                >
+                                    <Shield className="w-4 h-4 mr-1" />
+                                    {showAllUsers ? 'Ocultar Admins' : 'Mostrar Admins'}
+                                </Button>
+                            </div>
                             <Dialog open={showCreateClient} onOpenChange={setShowCreateClient}>
                                 <DialogTrigger asChild>
                                     <Button className="bg-blue-600 hover:bg-blue-700" data-testid="create-client-btn">
