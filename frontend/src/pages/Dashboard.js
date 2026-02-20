@@ -194,6 +194,30 @@ const Dashboard = () => {
             </header>
 
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                {/* Credits Warning */}
+                {hasNoCredits && (
+                    <Card className="bg-red-500/10 border-red-500/20 mb-6">
+                        <CardContent className="p-4 flex items-center gap-3">
+                            <AlertTriangle className="w-5 h-5 text-red-400" />
+                            <div>
+                                <p className="text-red-400 font-medium">Sem créditos disponíveis</p>
+                                <p className="text-red-400/70 text-sm">Entre em contato com o administrador para adicionar créditos.</p>
+                            </div>
+                        </CardContent>
+                    </Card>
+                )}
+                {isLowCredits && !hasNoCredits && (
+                    <Card className="bg-amber-500/10 border-amber-500/20 mb-6">
+                        <CardContent className="p-4 flex items-center gap-3">
+                            <AlertTriangle className="w-5 h-5 text-amber-400" />
+                            <div>
+                                <p className="text-amber-400 font-medium">Créditos baixos: {stats?.credits} restantes</p>
+                                <p className="text-amber-400/70 text-sm">Considere solicitar mais créditos ao administrador.</p>
+                            </div>
+                        </CardContent>
+                    </Card>
+                )}
+
                 {/* Search Hero */}
                 <div className="relative mb-8">
                     <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 rounded-2xl blur-xl" />
