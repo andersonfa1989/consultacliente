@@ -9,6 +9,8 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Results from './pages/Results';
 import SearchHistory from './pages/SearchHistory';
+import AdminDashboard from './pages/AdminDashboard';
+import ClientDetails from './pages/ClientDetails';
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
