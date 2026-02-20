@@ -16,6 +16,8 @@ class LocalizeAPITester:
         self.base_url = "https://addresses-1.preview.emergentagent.com/api"
         self.token = None
         self.user_id = None
+        self.admin_token = None
+        self.test_client_id = None
         self.tests_run = 0
         self.tests_passed = 0
         self.test_results = []
