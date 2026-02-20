@@ -148,6 +148,7 @@ class UpdateClientRequest(BaseModel):
     name: Optional[str] = None
     is_active: Optional[bool] = None
     credits: Optional[int] = None
+    role: Optional[str] = None  # "admin" or "user"
 
 class CreditTransaction(BaseModel):
     id: str
