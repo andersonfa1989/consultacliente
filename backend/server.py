@@ -598,9 +598,19 @@ async def search_person(request: SearchRequest, current_user: dict = Depends(get
             formatted_cpf = f"{cpf[:3]}.{cpf[3:6]}.{cpf[6:9]}-{cpf[9:11]}"
         else:
             formatted_cpf = request.query
-        results.append(generate_mock_person(cpf=formatted_cpf))
+        
+        # Tentar consulta real na InfoSimples
+        infosimples_data = await consulta_infosimples_cpf(formatted_cpf)
+        
+        if infosimples_data:
+            # Dados reais da Receita Federal + complementos mockados (telefone/endereço)
+            results.append(convert_infosimples_to_person(infosimples_data, formatted_cpf))
+        else:
+            # Fallback para dados mockados se API falhar
+            results.append(generate_mock_person(cpf=formatted_cpf))
     
     elif request.search_type == "nome":
+        # Busca por nome ainda usa dados mockados (InfoSimples não suporta busca por nome)
         num_results = random.randint(1, 5)
         for i in range(num_results):
             if i == 0:
